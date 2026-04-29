@@ -1,35 +1,22 @@
 <script setup lang="ts">
-const services = [
-  {
-    title: 'IA automation',
-    summary:
-      'Workflows and integrations driven by AI: classification, generation, triage, and glue between your stack and LLM APIs — with guardrails, logging, and cost awareness.'
-  },
-  {
-    title: 'WordPress improvements',
-    summary:
-      'Performance, security hardening, theme/plugin hygiene, headless or classic setups, CI-friendly deploys, and maintainable PHP where it matters.'
-  },
-  {
-    title: 'WhatsApp automation',
-    summary:
-      'Business messaging: templates, webhooks, chatbots, handoff to humans, and reliable delivery patterns on the WhatsApp Business Platform.'
-  },
-  {
-    title: 'RIG AI local',
-    summary:
-      'Local-first AI stacks: models and inference on your own hardware or VPC, data residency, and integration with your apps without depending only on public cloud APIs.'
-  }
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const linkedInUrl = 'https://www.linkedin.com/in/maikyguanaes/'
+
+const { t, tm } = useI18n()
+
+type ServiceItem = { title: string; summary: string }
+const services = computed(() => tm('services.items') as ServiceItem[])
 </script>
 
 <template>
   <main class="services">
     <header class="page-head">
-      <h1 id="services-heading">Services</h1>
+      <h1 id="services-heading">{{ t('services.title') }}</h1>
       <p class="lede">
-        Engagements I focus on today. If something here fits your roadmap, reach out on
-        <a href="https://www.linkedin.com/in/maikyguanaes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        {{ t('services.ledeBefore') }}
+        <a :href="linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ t('services.ledeAfter') }}
       </p>
     </header>
 

@@ -1,28 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 const linkedInUrl = 'https://www.linkedin.com/in/maikyguanaes/'
 
-/**
- * Public profile https://www.instagram.com/maiky.dev/ — Instagram does not expose bio/followers
- * without auth; copy here when you update your IG bio.
- */
 const instagram = {
   url: 'https://www.instagram.com/maiky.dev/',
   handle: '@maiky.dev',
-  /** Same handle as personal domain (see CNAME / site). */
   siteUrl: 'https://maiky.dev',
-  siteLabel: 'maiky.dev',
-  /** Edit to match your Instagram bio when you change it. */
-  blurb:
-    'Photos, reels, and casual updates — same @maiky.dev handle as my site. Follow for dev-adjacent content and links.'
+  siteLabel: 'maiky.dev'
 }
 
-/** Public profile from https://api.github.com/users/maikyguanaes (refresh if you change GitHub bio). */
 const github = {
   login: 'maikyguanaes',
   htmlUrl: 'https://github.com/maikyguanaes',
   displayName: 'Maiky Guanaes',
   avatarUrl: 'https://avatars.githubusercontent.com/u/11684353?v=4',
-  location: 'Brazil — São Paulo',
   hireable: true,
   publicRepos: 13,
   followers: 29,
@@ -30,102 +23,59 @@ const github = {
   twitterUrl: 'https://twitter.com/maikyguanaes'
 }
 
-/** Non-fork repos from GitHub API (updated field), strongest first. */
-const githubRepos = [
+const { t, tm } = useI18n()
+
+type Exp = { role: string; company: string; period: string; summary: string }
+type Edu = { school: string; detail: string; years: string }
+type RepoBase = { name: string; href: string; language: string; stars: number }
+
+const repoBase: RepoBase[] = [
   {
     name: 'alpinium',
-    description: 'Dockerfiles based on Alpine Linux for lean images.',
     href: 'https://github.com/maikyguanaes/alpinium',
     language: 'Shell',
     stars: 0
   },
   {
     name: 'cornerstone',
-    description: "Backend test harness for Pilar's stack.",
     href: 'https://github.com/maikyguanaes/cornerstone',
     language: 'Python',
     stars: 0
   },
   {
     name: 'maikyguanaes.github.io',
-    description: 'This site — Vue 3, Vite, TypeScript.',
     href: 'https://github.com/maikyguanaes/maikyguanaes.github.io',
     language: 'Vue',
     stars: 0
   },
   {
     name: 'weather',
-    description: 'Small PHP app for API and tooling experiments.',
     href: 'https://github.com/maikyguanaes/weather',
     language: 'PHP',
     stars: 1
   },
   {
     name: 'laravel-test',
-    description: 'Laravel playground and spikes.',
     href: 'https://github.com/maikyguanaes/laravel-test',
     language: 'PHP',
     stars: 0
   }
 ]
 
-const experience = [
-  {
-    role: 'Tech Lead',
-    company: 'CRMBonus',
-    period: 'Sep 2025 — Present',
-    summary: 'Engineering leadership, scalable backend systems, delivery quality.'
-  },
-  {
-    role: 'Principal Software Engineer',
-    company: 'CRMBonus',
-    period: 'Oct 2024 — Sep 2025',
-    summary: 'Senior IC work across architecture and high-impact product engineering.'
-  },
-  {
-    role: 'Tech Lead · Specialist Software Engineer',
-    company: 'Silverguard',
-    period: 'Apr 2023 — Jul 2024',
-    summary:
-      'First backend hire; stack, infra, design docs. Led SOS-Golpe squad, integrations (WhatsApp, OCR, LLM), quality bar.'
-  },
-  {
-    role: 'Tech Lead · Software Engineer Manager',
-    company: 'Galena',
-    period: 'Jan 2022 — Jul 2024',
-    summary: 'Marketplace squad: scope with PMs, technical planning, architecture for faster delivery.'
-  },
-  {
-    role: 'Senior Software Engineer',
-    company: 'Loggi',
-    period: 'Nov 2019 — Jul 2021',
-    summary: 'Logistics platform at scale; prior roles Software Engineer → Jr SE.'
-  }
-]
+function repoMessageKey(name: string): string {
+  return name.replace(/\./g, '_').replace(/-/g, '_')
+}
 
-const skills = [
-  'PHP',
-  'Python',
-  'Ruby',
-  'Laravel',
-  'Vue',
-  'APIs',
-  'Docker',
-  'Shell',
-  'Git',
-  'Architecture',
-  'Tech leadership',
-  'Mentoring',
-  'Documentation',
-  'TDD',
-  'DevOps culture'
-]
+const githubRepos = computed(() =>
+  repoBase.map((r) => ({
+    ...r,
+    description: t(`githubRepos.${repoMessageKey(r.name)}`)
+  }))
+)
 
-const education = [
-  { school: 'FIAP', detail: 'MBA — Cyber Security, DevSecOps & Secure Developer Engineering', years: '2021 — 2022' },
-  { school: 'Gama Academy', detail: 'Gama Experience #10 — Hacker track', years: '2017' },
-  { school: 'Universidade Anhembi Morumbi', detail: 'Systems Analysis & Development', years: '2014 — 2016' }
-]
+const experience = computed(() => tm('experience') as Exp[])
+const skills = computed(() => tm('skills') as string[])
+const education = computed(() => tm('education') as Edu[])
 </script>
 
 <template>
@@ -142,21 +92,30 @@ const education = [
           decoding="async"
         />
         <div class="hero-intro-text">
-          <p class="hero-kicker">{{ github.location }}</p>
+          <p class="hero-kicker">{{ t('home.location') }}</p>
           <h1 id="hero-heading" data-testid="hero-heading">Maiky Willian Guanaes Costa Leite</h1>
-          <p class="hero-alias">Also {{ github.displayName }} · @{{ github.login }}</p>
+          <p class="hero-alias">
+            {{ t('home.heroAlias', { name: github.displayName, login: github.login }) }}
+          </p>
         </div>
       </div>
       <p class="hero-tagline">
-        Staff Backend Developer · Tech Lead · PHP, Python & Ruby · scalable systems, quality & business impact
+        {{ t('home.tagline') }}
       </p>
       <p class="hero-meta">
-        15+ years building and leading backend teams.
-        <span v-if="github.hireable" class="hireable">Open to opportunities.</span>
+        {{ t('home.metaYears') }}
+        <span v-if="github.hireable" class="hireable">{{ t('home.hireable') }}</span>
       </p>
-      <p class="github-stats" aria-label="GitHub public activity">
-        <a :href="github.htmlUrl" target="_blank" rel="noopener noreferrer">GitHub</a>:
-        {{ github.publicRepos }} public repos · {{ github.followers }} followers · {{ github.publicGists }} gists
+      <p class="github-stats" :aria-label="t('home.githubStatsAria')">
+        <a :href="github.htmlUrl" target="_blank" rel="noopener noreferrer">{{ t('home.githubStatsPrefix') }}</a
+        >:
+        {{
+          t('home.githubStats', {
+            repos: github.publicRepos,
+            followers: github.followers,
+            gists: github.publicGists
+          })
+        }}
       </p>
       <div class="hero-actions">
         <a
@@ -166,7 +125,7 @@ const education = [
           rel="noopener noreferrer"
           data-testid="link-linkedin"
         >
-          LinkedIn
+          {{ t('home.btnLinkedIn') }}
         </a>
         <a
           class="btn btn-secondary"
@@ -175,9 +134,11 @@ const education = [
           rel="noopener noreferrer"
           data-testid="link-github"
         >
-          GitHub
+          {{ t('home.btnGitHub') }}
         </a>
-        <a class="btn btn-secondary" :href="github.twitterUrl" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a class="btn btn-secondary" :href="github.twitterUrl" target="_blank" rel="noopener noreferrer">{{
+          t('home.btnTwitter')
+        }}</a>
         <a
           class="btn btn-secondary"
           :href="instagram.url"
@@ -185,33 +146,32 @@ const education = [
           rel="noopener noreferrer"
           data-testid="link-instagram"
         >
-          Instagram
+          {{ t('home.btnInstagram') }}
         </a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
+      <h2 id="about-heading">{{ t('home.sectionAbout') }}</h2>
       <p class="prose">
-        Backend engineer with deep experience in PHP, Python, and Ruby. I care about clear architecture, sustainable
-        quality (tests, docs, reviews), and shipping work that moves the business. Comfortable as tech lead: mentoring,
-        design docs, trade-offs, and predictable delivery. On GitHub I share small tools and experiments—Docker/Alpine
-        images, PHP and Vue side projects, and Python utilities. This site lives at
-        <a :href="instagram.siteUrl" target="_blank" rel="noopener noreferrer">{{ instagram.siteLabel }}</a>; on Instagram I
-        use the same handle (<a :href="instagram.url" target="_blank" rel="noopener noreferrer">{{ instagram.handle }}</a>).
+        {{ t('home.aboutProseBeforeSite') }}
+        <a :href="instagram.siteUrl" target="_blank" rel="noopener noreferrer">{{ instagram.siteLabel }}</a
+        >{{ t('home.aboutProseMid')
+        }}<a :href="instagram.url" target="_blank" rel="noopener noreferrer">{{ instagram.handle }}</a
+        >{{ t('home.aboutProseAfter') }}
       </p>
     </section>
 
     <section class="section" aria-labelledby="instagram-heading">
-      <h2 id="instagram-heading">Instagram</h2>
+      <h2 id="instagram-heading">{{ t('home.sectionInstagram') }}</h2>
       <p class="prose">
         <a :href="instagram.url" target="_blank" rel="noopener noreferrer">{{ instagram.handle }}</a>
-        — {{ instagram.blurb }}
+        — {{ t('instagram.blurb') }}
       </p>
     </section>
 
     <section class="section" aria-labelledby="exp-heading">
-      <h2 id="exp-heading">Experience</h2>
+      <h2 id="exp-heading">{{ t('home.sectionExp') }}</h2>
       <ul class="timeline">
         <li v-for="(job, i) in experience" :key="i" class="timeline-item">
           <div class="timeline-marker" aria-hidden="true" />
@@ -225,15 +185,15 @@ const education = [
     </section>
 
     <section class="section" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
+      <h2 id="skills-heading">{{ t('home.sectionSkills') }}</h2>
       <ul class="tags" role="list">
         <li v-for="s in skills" :key="s">{{ s }}</li>
       </ul>
-      <p class="muted languages">Languages: Portuguese (native) · English (professional working proficiency)</p>
+      <p class="muted languages">{{ t('home.languagesFootnote') }}</p>
     </section>
 
     <section class="section" aria-labelledby="edu-heading">
-      <h2 id="edu-heading">Education</h2>
+      <h2 id="edu-heading">{{ t('home.sectionEdu') }}</h2>
       <ul class="list-plain">
         <li v-for="(e, i) in education" :key="i">
           <strong>{{ e.school }}</strong> — {{ e.detail }}
@@ -243,15 +203,15 @@ const education = [
     </section>
 
     <section class="section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Open source on GitHub</h2>
-      <p class="muted section-lead">Public repositories (non-forks), by recency on GitHub.</p>
+      <h2 id="projects-heading">{{ t('home.sectionRepos') }}</h2>
+      <p class="muted section-lead">{{ t('home.reposLead') }}</p>
       <ul class="repo-cards">
         <li v-for="r in githubRepos" :key="r.name">
           <a :href="r.href" class="repo-card" target="_blank" rel="noopener noreferrer">
             <div class="repo-card-top">
               <span class="repo-name">{{ r.name }}</span>
               <span v-if="r.language" class="repo-lang">{{ r.language }}</span>
-              <span v-if="r.stars > 0" class="repo-stars" aria-label="stars">{{ r.stars }} ★</span>
+              <span v-if="r.stars > 0" class="repo-stars" :aria-label="t('home.starsAria')">{{ r.stars }} ★</span>
             </div>
             <span class="repo-desc">{{ r.description }}</span>
           </a>
