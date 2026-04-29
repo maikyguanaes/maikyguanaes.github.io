@@ -10,7 +10,7 @@ export default {
   },
   home: {
     location: 'Brasil — São Paulo',
-    heroAlias: 'Também {name} · @{login}',
+    heroAlias: 'Também {name} · {handle}',
     tagline:
       'Staff Backend Developer · Tech Lead · PHP, Python e Ruby · sistemas escaláveis, qualidade e impacto no negócio',
     metaYears: 'Mais de 15 anos construindo e liderando times de backend.',

@@ -10,7 +10,7 @@ export default {
   },
   home: {
     location: 'Brazil — São Paulo',
-    heroAlias: 'Also {name} · @{login}',
+    heroAlias: 'Also {name} · {handle}',
     tagline:
       'Staff Backend Developer · Tech Lead · PHP, Python & Ruby · scalable systems, quality & business impact',
     metaYears: '15+ years building and leading backend teams.',

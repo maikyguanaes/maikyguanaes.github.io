@@ -95,7 +95,7 @@ const education = computed(() => tm('education') as Edu[])
           <p class="hero-kicker">{{ t('home.location') }}</p>
           <h1 id="hero-heading" data-testid="hero-heading">Maiky Willian Guanaes Costa Leite</h1>
           <p class="hero-alias">
-            {{ t('home.heroAlias', { name: github.displayName, login: github.login }) }}
+            {{ t('home.heroAlias', { name: github.displayName, handle: `@${github.login}` }) }}
           </p>
         </div>
       </div>
