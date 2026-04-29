@@ -1,6 +1,73 @@
 <script setup lang="ts">
 const linkedInUrl = 'https://www.linkedin.com/in/maikyguanaes/'
-const githubUrl = 'https://github.com/maikyguanaes'
+
+/**
+ * Public profile https://www.instagram.com/maiky.dev/ — Instagram does not expose bio/followers
+ * without auth; copy here when you update your IG bio.
+ */
+const instagram = {
+  url: 'https://www.instagram.com/maiky.dev/',
+  handle: '@maiky.dev',
+  /** Same handle as personal domain (see CNAME / site). */
+  siteUrl: 'https://maiky.dev',
+  siteLabel: 'maiky.dev',
+  /** Edit to match your Instagram bio when you change it. */
+  blurb:
+    'Photos, reels, and casual updates — same @maiky.dev handle as my site. Follow for dev-adjacent content and links.'
+}
+
+/** Public profile from https://api.github.com/users/maikyguanaes (refresh if you change GitHub bio). */
+const github = {
+  login: 'maikyguanaes',
+  htmlUrl: 'https://github.com/maikyguanaes',
+  displayName: 'Maiky Guanaes',
+  avatarUrl: 'https://avatars.githubusercontent.com/u/11684353?v=4',
+  location: 'Brazil — São Paulo',
+  hireable: true,
+  publicRepos: 13,
+  followers: 29,
+  publicGists: 12,
+  twitterUrl: 'https://twitter.com/maikyguanaes'
+}
+
+/** Non-fork repos from GitHub API (updated field), strongest first. */
+const githubRepos = [
+  {
+    name: 'alpinium',
+    description: 'Dockerfiles based on Alpine Linux for lean images.',
+    href: 'https://github.com/maikyguanaes/alpinium',
+    language: 'Shell',
+    stars: 0
+  },
+  {
+    name: 'cornerstone',
+    description: "Backend test harness for Pilar's stack.",
+    href: 'https://github.com/maikyguanaes/cornerstone',
+    language: 'Python',
+    stars: 0
+  },
+  {
+    name: 'maikyguanaes.github.io',
+    description: 'This site — Vue 3, Vite, TypeScript.',
+    href: 'https://github.com/maikyguanaes/maikyguanaes.github.io',
+    language: 'Vue',
+    stars: 0
+  },
+  {
+    name: 'weather',
+    description: 'Small PHP app for API and tooling experiments.',
+    href: 'https://github.com/maikyguanaes/weather',
+    language: 'PHP',
+    stars: 1
+  },
+  {
+    name: 'laravel-test',
+    description: 'Laravel playground and spikes.',
+    href: 'https://github.com/maikyguanaes/laravel-test',
+    language: 'PHP',
+    stars: 0
+  }
+]
 
 const experience = [
   {
@@ -41,8 +108,10 @@ const skills = [
   'Python',
   'Ruby',
   'Laravel',
+  'Vue',
   'APIs',
   'Docker',
+  'Shell',
   'Git',
   'Architecture',
   'Tech leadership',
@@ -57,30 +126,38 @@ const education = [
   { school: 'Gama Academy', detail: 'Gama Experience #10 — Hacker track', years: '2017' },
   { school: 'Universidade Anhembi Morumbi', detail: 'Systems Analysis & Development', years: '2014 — 2016' }
 ]
-
-const projects = [
-  {
-    name: 'Alpinium',
-    description: 'Open source Alpine-based Docker images.',
-    href: 'https://github.com/maikyguanaes/alpinium'
-  },
-  {
-    name: 'GitHub',
-    description: 'More repos and contributions.',
-    href: githubUrl
-  }
-]
 </script>
 
 <template>
   <main class="home">
     <section class="hero" aria-labelledby="hero-heading">
-      <p class="hero-kicker">São Paulo, Brazil</p>
-      <h1 id="hero-heading" data-testid="hero-heading">Maiky Willian Guanaes Costa Leite</h1>
+      <div class="hero-intro">
+        <img
+          class="hero-avatar"
+          :src="github.avatarUrl"
+          width="80"
+          height="80"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="hero-intro-text">
+          <p class="hero-kicker">{{ github.location }}</p>
+          <h1 id="hero-heading" data-testid="hero-heading">Maiky Willian Guanaes Costa Leite</h1>
+          <p class="hero-alias">Also {{ github.displayName }} · @{{ github.login }}</p>
+        </div>
+      </div>
       <p class="hero-tagline">
         Staff Backend Developer · Tech Lead · PHP, Python & Ruby · scalable systems, quality & business impact
       </p>
-      <p class="hero-meta">15+ years building and leading backend teams.</p>
+      <p class="hero-meta">
+        15+ years building and leading backend teams.
+        <span v-if="github.hireable" class="hireable">Open to opportunities.</span>
+      </p>
+      <p class="github-stats" aria-label="GitHub public activity">
+        <a :href="github.htmlUrl" target="_blank" rel="noopener noreferrer">GitHub</a>:
+        {{ github.publicRepos }} public repos · {{ github.followers }} followers · {{ github.publicGists }} gists
+      </p>
       <div class="hero-actions">
         <a
           class="btn btn-primary"
@@ -93,12 +170,22 @@ const projects = [
         </a>
         <a
           class="btn btn-secondary"
-          :href="githubUrl"
+          :href="github.htmlUrl"
           target="_blank"
           rel="noopener noreferrer"
           data-testid="link-github"
         >
           GitHub
+        </a>
+        <a class="btn btn-secondary" :href="github.twitterUrl" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a
+          class="btn btn-secondary"
+          :href="instagram.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="link-instagram"
+        >
+          Instagram
         </a>
       </div>
     </section>
@@ -108,7 +195,18 @@ const projects = [
       <p class="prose">
         Backend engineer with deep experience in PHP, Python, and Ruby. I care about clear architecture, sustainable
         quality (tests, docs, reviews), and shipping work that moves the business. Comfortable as tech lead: mentoring,
-        design docs, trade-offs, and predictable delivery.
+        design docs, trade-offs, and predictable delivery. On GitHub I share small tools and experiments—Docker/Alpine
+        images, PHP and Vue side projects, and Python utilities. This site lives at
+        <a :href="instagram.siteUrl" target="_blank" rel="noopener noreferrer">{{ instagram.siteLabel }}</a>; on Instagram I
+        use the same handle (<a :href="instagram.url" target="_blank" rel="noopener noreferrer">{{ instagram.handle }}</a>).
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="instagram-heading">
+      <h2 id="instagram-heading">Instagram</h2>
+      <p class="prose">
+        <a :href="instagram.url" target="_blank" rel="noopener noreferrer">{{ instagram.handle }}</a>
+        — {{ instagram.blurb }}
       </p>
     </section>
 
@@ -145,12 +243,17 @@ const projects = [
     </section>
 
     <section class="section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <ul class="project-cards">
-        <li v-for="p in projects" :key="p.name">
-          <a :href="p.href" class="project-card" target="_blank" rel="noopener noreferrer">
-            <span class="project-name">{{ p.name }}</span>
-            <span class="project-desc">{{ p.description }}</span>
+      <h2 id="projects-heading">Open source on GitHub</h2>
+      <p class="muted section-lead">Public repositories (non-forks), by recency on GitHub.</p>
+      <ul class="repo-cards">
+        <li v-for="r in githubRepos" :key="r.name">
+          <a :href="r.href" class="repo-card" target="_blank" rel="noopener noreferrer">
+            <div class="repo-card-top">
+              <span class="repo-name">{{ r.name }}</span>
+              <span v-if="r.language" class="repo-lang">{{ r.language }}</span>
+              <span v-if="r.stars > 0" class="repo-stars" aria-label="stars">{{ r.stars }} ★</span>
+            </div>
+            <span class="repo-desc">{{ r.description }}</span>
           </a>
         </li>
       </ul>
@@ -170,6 +273,24 @@ const projects = [
   margin-bottom: 2rem;
 }
 
+.hero-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hero-avatar {
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.hero-intro-text {
+  min-width: 0;
+}
+
 .hero-kicker {
   font-size: 0.875rem;
   text-transform: uppercase;
@@ -185,7 +306,13 @@ const projects = [
   color: var(--color-heading);
   font-weight: 700;
   letter-spacing: -0.03em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.hero-alias {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.88;
 }
 
 .hero-tagline {
@@ -198,7 +325,28 @@ const projects = [
 .hero-meta {
   font-size: 0.9375rem;
   opacity: 0.9;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hireable {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+.github-stats {
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.github-stats a {
+  font-weight: 600;
 }
 
 .hero-actions {
@@ -257,6 +405,12 @@ const projects = [
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--accent);
   display: inline-block;
+}
+
+.section-lead {
+  margin-top: -0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
 }
 
 .prose {
@@ -347,19 +501,19 @@ const projects = [
   line-height: 1.5;
 }
 
-.project-cards {
+.repo-cards {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
-.project-card {
+.repo-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   padding: 1rem 1.1rem;
   border-radius: 10px;
   border: 1px solid var(--color-border);
@@ -369,19 +523,44 @@ const projects = [
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.project-card:hover {
+.repo-card:hover {
   border-color: var(--accent);
   box-shadow: 0 4px 20px rgba(13, 148, 136, 0.12);
   background: var(--color-background-soft);
 }
 
-.project-name {
-  font-weight: 700;
-  color: var(--color-heading);
+.repo-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.project-desc {
+.repo-name {
+  font-weight: 700;
+  color: var(--color-heading);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.repo-lang {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-background-mute);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.repo-stars {
+  font-size: 0.75rem;
+  margin-left: auto;
+  color: var(--color-text);
+}
+
+.repo-desc {
   font-size: 0.875rem;
   opacity: 0.9;
+  line-height: 1.45;
 }
 </style>
