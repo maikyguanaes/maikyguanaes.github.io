@@ -8,7 +8,7 @@ import { RouterLink, RouterView } from 'vue-router'
       <RouterLink to="/" class="brand">Maiky Guanaes</RouterLink>
       <nav class="site-nav" aria-label="Primary">
         <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/services">Services</RouterLink>
       </nav>
     </header>
     <RouterView />
