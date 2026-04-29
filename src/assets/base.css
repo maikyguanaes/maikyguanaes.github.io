@@ -34,6 +34,10 @@
   --color-text: var(--vt-c-text-light-1);
 
   --section-gap: 160px;
+
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-muted: hsla(168, 76%, 36%, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,6 +51,10 @@
 
     --color-heading: var(--vt-c-text-dark-1);
     --color-text: var(--vt-c-text-dark-2);
+
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-muted: hsla(168, 72%, 48%, 0.15);
   }
 }
 
