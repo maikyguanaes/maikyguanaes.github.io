@@ -6,8 +6,8 @@
 #   docker compose --profile prod up --build
 #   open http://localhost:8080
 #
-# After package.json / lockfile changes, refresh deps:
-#   docker compose run --rm dev sh -c "rm -rf node_modules && npm ci"
+# After package.json / lockfile changes, refresh deps (cannot rm the volume mount itself):
+#   make docker-fresh-deps
 
 services:
   dev:

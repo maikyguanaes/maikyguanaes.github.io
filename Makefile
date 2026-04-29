@@ -44,7 +44,7 @@ docker-shell: ## Shell in dev container (deps installed in volume)
 	docker compose run --rm dev sh
 
 docker-fresh-deps: ## Reinstall node_modules inside Compose volume (after lockfile change)
-	docker compose run --rm dev sh -c "rm -rf node_modules && npm ci"
+	docker compose run --rm dev sh -c "find node_modules -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null; npm ci"
 
 clean: ## Remove Vite output directory
 	rm -rf dist

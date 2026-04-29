@@ -15,6 +15,10 @@ fi
 
 if [ "$need_ci" -eq 1 ]; then
   echo "docker-entrypoint: npm ci (first run or package-lock.json changed)..."
+  # node_modules is a volume mount: cannot rm the dir itself (Resource busy); clear children only.
+  if [ -d node_modules ]; then
+    find node_modules -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
+  fi
   npm ci
   mkdir -p node_modules
   printf '%s\n' "$LOCK_HASH" >"$STAMP"
