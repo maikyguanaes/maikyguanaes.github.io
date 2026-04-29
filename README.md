@@ -1,68 +1,57 @@
 # vue-maiky-profile
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal site (Vue 3 + Vite + TypeScript). Deploys to GitHub Pages via [`.github/workflows/deploy-gh-pages.yml`](.github/workflows/deploy-gh-pages.yml).
 
-## Recommended IDE Setup
+## Quick start
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+| Goal | Command |
+|------|---------|
+| See all Make targets | `make` or `make help` |
+| Dev without local Node | `make docker-up` → [http://localhost:5173](http://localhost:5173) |
+| Dev with local Node | `make install` then `make dev` |
+| Production-like static site in Docker | `make docker-prod` → [http://localhost:8080](http://localhost:8080) |
 
-## Type Support for `.vue` Imports in TS
+After changing `package.json` or `package-lock.json` while using Docker, refresh dependencies in the named volume:
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+```sh
+make docker-fresh-deps
+```
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+## Makefile
 
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+Run `make help` for the full list. Common targets:
 
-## Customize configuration
+- **install** — `npm install`
+- **dev** — Vite dev server
+- **build** — type-check + production bundle
+- **preview** — serve `dist/` (run `make build` first)
+- **typecheck**, **lint**, **test-unit**, **test-e2e**
+- **docker-up** / **docker-down** / **docker-prod** / **docker-shell** / **docker-fresh-deps**
+- **clean** — remove `dist/`
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+## Docker
 
-## Project Setup
+Uses [`Dockerfile`](Dockerfile) and [`docker-compose.yml`](docker-compose.yml): dev image runs Vite with a `node_modules` volume so your host stays free of installs; optional `web` service (profile `prod`) serves the built app with nginx.
+
+## npm scripts (without Make)
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
 npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
+npm run preview
+npm run type-check
 npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
 npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
 npm run lint
 ```
+
+For Cypress in UI mode against dev server: `npm run test:e2e:dev`.
+
+## IDE
+
+[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (disable Vetur). For `.vue` types, use the [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+
+## Config
+
+[Vite configuration reference](https://vitejs.dev/config/) — project file: [`vite.config.ts`](vite.config.ts).

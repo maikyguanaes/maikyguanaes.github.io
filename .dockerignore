@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+*.md
+.DS_Store
+cypress/videos
+cypress/screenshots
+coverage
+.vscode
+.idea
+*.local
