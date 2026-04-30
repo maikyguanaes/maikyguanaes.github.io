@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+# Never install deps here — breaks resolution vs root node_modules
+src/node_modules/
 
 # Build
 dist/
