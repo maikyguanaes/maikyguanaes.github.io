@@ -40,7 +40,7 @@ export default {
   },
   instagram: {
     blurb:
-      'Fotos, reels e atualizações do dia a dia — mesmo @maiky.dev do site. Acompanhe conteúdo ligado a desenvolvimento e links.'
+      "Fotos, reels e atualizações do dia a dia — mesmo {'@'}maiky.dev do site. Acompanhe conteúdo ligado a desenvolvimento e links."
   },
   githubRepos: {
     alpinium: 'Dockerfiles baseados em Alpine Linux para imagens enxutas.',
