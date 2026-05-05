@@ -40,7 +40,7 @@ export default {
   },
   instagram: {
     blurb:
-      'Photos, reels, and casual updates — same @maiky.dev handle as my site. Follow for dev-adjacent content and links.'
+      "Photos, reels, and casual updates — same {'@'}maiky.dev handle as my site. Follow for dev-adjacent content and links."
   },
   githubRepos: {
     alpinium: 'Dockerfiles based on Alpine Linux for lean images.',
